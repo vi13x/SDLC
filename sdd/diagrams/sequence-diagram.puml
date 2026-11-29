@@ -1,0 +1,35 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+hide footbox
+
+actor "Владелец\nавтомобиля" as Owner
+participant "Окно ТО\nQt Widgets" as UI
+participant "MaintenanceService" as Service <<control>>
+participant "MaintenanceRepository" as Repo <<repository>>
+participant "SQLite" as DB <<database>>
+
+Owner -> UI : Подтвердить выполнение ТО
+activate UI
+UI -> Service : completeService(план, запись)
+activate Service
+Service -> Service : Проверить поля и пробег
+Service -> Repo : saveCompletion(план, запись)
+activate Repo
+Repo -> DB : Начать транзакцию
+activate DB
+Repo -> DB : Добавить запись ТО
+Repo -> DB : Учесть пробег записи
+Repo -> DB : Отметить план выполненным
+Repo -> DB : Зафиксировать изменения
+DB --> Repo : Транзакция завершена
+deactivate DB
+Repo --> Service : Идентификатор записи
+deactivate Repo
+Service --> UI : ТО сохранено
+deactivate Service
+UI --> Owner : Показать запись в истории
+deactivate UI
+@enduml

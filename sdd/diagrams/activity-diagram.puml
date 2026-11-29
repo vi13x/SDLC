@@ -1,0 +1,37 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+
+start
+:Выбрать автомобиль и план ТО;
+:Проверить дату и пробег;
+if (Есть напоминание?) then (да)
+  :Показать напоминание;
+else (иначе)
+  :Показать план ТО;
+endif
+
+if (ТО выполнено?) then (да)
+  repeat
+    :Ввести дату, пробег,\nработы и стоимость ТО;
+    :Проверить введённые данные;
+    backward :Показать ошибку ввода;
+  repeat while (Есть ошибки?) is (да) not (нет)
+  if (Владелец подтвердил выполнение?) then (да)
+    :Записать ТО, учесть пробег\nи закрыть план в одной транзакции;
+  else (отмена)
+    stop
+  endif
+  if (Изменения сохранены?) then (да)
+    :Показать запись в истории ТО;
+    stop
+  else (ошибка записи)
+    :Откатить изменения\nи сообщить об ошибке;
+    stop
+  endif
+else (отложено)
+  stop
+endif
+@enduml

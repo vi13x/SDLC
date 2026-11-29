@@ -1,0 +1,29 @@
+@startuml state-machine-diagram
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+hide empty description
+
+state "Открытый план ТО" as Open {
+  state Exceeded <<choice>>
+  state Reached <<choice>>
+  state InsideWindow <<choice>>
+  state "Просрочено" as Overdue
+  state "Срок ТО наступил" as Due
+  state "Скоро ТО" as Near
+  state "Запланировано" as Planned
+  [*] --> Exceeded
+  Exceeded --> Overdue : [предел превышен]
+  Exceeded --> Reached : [иначе]
+  Reached --> Due : [предел достигнут точно]
+  Reached --> InsideWindow : [иначе]
+  InsideWindow --> Near : [остаток в пределах порога]
+  InsideWindow --> Planned : [иначе]
+}
+state "Выполнено" as Done
+[*] --> Open : создание плана
+Open --> Open : пересчёт при запуске, смене даты,\nизменении пробега или плана
+Open --> Done : подтверждено и сохранено выполненное ТО
+Done --> [*]
+@enduml
