@@ -33,4 +33,10 @@ deactivate Service
 UI --> Owner : Показать запись в истории
 deactivate UI
 deactivate Owner
+||45||
+destroy Owner
+destroy UI
+destroy Service
+destroy Repo
+destroy DB
 @enduml
