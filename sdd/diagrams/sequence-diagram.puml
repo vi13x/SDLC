@@ -1,30 +1,30 @@
-@startuml
+@startuml sequence-diagram
+hide footbox
+hide stereotype
 skinparam monochrome true
 skinparam shadowing false
 skinparam backgroundColor white
 skinparam defaultFontName Arial
-hide footbox
-
-actor "Владелец\nавтомобиля" as Owner
-participant "Окно ТО\nQt Widgets" as UI
-participant "MaintenanceService" as Service <<control>>
-participant "MaintenanceRepository" as Repo <<repository>>
-participant "SQLite" as DB <<database>>
-
+skinparam ParticipantPadding 20
+actor "Владелец" as Owner
+participant "Окно ТО" as UI
+participant MaintenanceService as Service
+participant MaintenanceRepository as Repo
+database "«database»\nSQLite" as DB
+activate Owner
 Owner -> UI : Подтвердить выполнение ТО
 activate UI
-UI -> Service : completeService(план, запись)
+UI -> Service : Передать данные работ
 activate Service
-Service -> Service : Проверить поля и пробег
-Service -> Repo : saveCompletion(план, запись)
+Service -> Service : Проверить дату и пробег
+Service -> Repo : Сохранить выполнение ТО
 activate Repo
 Repo -> DB : Начать транзакцию
 activate DB
-Repo -> DB : Добавить запись ТО
-Repo -> DB : Учесть пробег записи
-Repo -> DB : Отметить план выполненным
-Repo -> DB : Зафиксировать изменения
-DB --> Repo : Транзакция завершена
+Repo -> DB : Добавить работы и стоимость
+Repo -> DB : Обновить пробег
+Repo -> DB : Закрыть план и зафиксировать
+DB --> Repo : Изменения сохранены
 deactivate DB
 Repo --> Service : Идентификатор записи
 deactivate Repo
@@ -32,4 +32,5 @@ Service --> UI : ТО сохранено
 deactivate Service
 UI --> Owner : Показать запись в истории
 deactivate UI
+deactivate Owner
 @enduml

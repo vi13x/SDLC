@@ -1,40 +1,39 @@
-@startuml
+@startuml use-case-diagram
 left to right direction
 skinparam monochrome true
 skinparam shadowing false
 skinparam backgroundColor white
 skinparam defaultFontName Arial
 actor "Владелец автомобиля" as Owner
-actor "Системные часы" as Clock
+node "Системные часы" as Clock <<external>>
 
-rectangle "АвтоДневник" {
-  usecase "Вести карточку автомобиля" as Vehicle
-  usecase "Обновить пробег" as Mileage
-  usecase "Запланировать ТО" as Plan
-  usecase "Записать выполненное ТО" as Service
-  usecase "Посмотреть напоминания" as Reminders
-  usecase "Вести страховые полисы" as Policies
-  usecase "Вести историю заправок" as Fuel
-  usecase "Посмотреть расходы" as Expenses
-  usecase "Сформировать PDF-отчёт" as PDF
-  usecase "Создать резервную копию" as Backup
-  usecase "Восстановить данные из копии" as Restore
-  usecase "Проверить сроки\nТО и страховки" as Check
-  usecase "Показать предупреждение" as Warn
-  usecase "Рассчитать суммы\nрасходов за период" as Totals
-}
 
-Owner --> Vehicle
-Owner --> Mileage
-Owner --> Plan
-Owner --> Service
-Owner --> Reminders
-Owner --> Policies
-Owner --> Fuel
-Owner --> Expenses
-Owner --> PDF
-Owner --> Backup
-Owner --> Restore
+usecase "Вести карточку автомобиля" as Vehicle
+usecase "Обновить пробег" as Mileage
+usecase "Запланировать ТО" as Plan
+usecase "Записать выполненное ТО" as Service
+usecase "Посмотреть напоминания" as Reminders
+usecase "Вести страховые полисы" as Policies
+usecase "Вести историю заправок" as Fuel
+usecase "Посмотреть расходы" as Expenses
+usecase "Сформировать PDF-отчёт" as PDF
+usecase "Создать резервную копию" as Backup
+usecase "Восстановить данные из копии" as Restore
+usecase "Проверить сроки\nТО и страховки" as Check
+usecase "Показать предупреждение" as Warn
+usecase "Рассчитать суммы\nрасходов за период" as Totals
+
+Owner -left-> Vehicle
+Owner -up-> Mileage
+Owner -up-> Plan
+Owner -right-> Service
+Owner -right-> Reminders
+Owner -down-> Policies
+Owner -left-> Fuel
+Owner -down-> Expenses
+Owner -down-> PDF
+Owner -left-> Backup
+Owner -left-> Restore
 Clock -left-> Check
 Mileage ..> Check : <<include>>
 Plan ..> Check : <<include>>
